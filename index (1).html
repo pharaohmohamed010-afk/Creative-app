@@ -1,0 +1,1177 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Creative</title>
+<style>
+  :root{
+    --paper:#FBF7F0; --ink:#17372C; --accent:#B2511F; --accent-soft:#C96A34;
+    --muted:#6B7A70; --faint:#9AA8A0; --card:#FFFFFF; --line:#EADFCE; --line-soft:#EDE3D3;
+    --good:#2F6B4F; --good-soft:#E3EFE6; --warn:#8A4B00; --warn-soft:#FBE9DA;
+    --r-lg:22px; --r-md:16px; --r-sm:13px;
+    --serif: Georgia, "Noto Naskh Arabic", "Times New Roman", serif;
+    --sans: "Noto Sans Arabic UI", "Noto Sans Arabic", -apple-system, Roboto, sans-serif;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+    font-size:16px; line-height:1.6; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  /* ---------- drifting light ---------- */
+  .bg{position:fixed; inset:0; overflow:hidden; z-index:0; pointer-events:none}
+  .bg i{position:absolute; border-radius:50%; filter:blur(2px); will-change:transform}
+  .b1{width:78vw; height:78vw; right:-26vw; top:-22vw;
+      background:radial-gradient(circle, rgba(232,217,195,.85), rgba(232,217,195,0) 68%);
+      animation:drift1 26s ease-in-out infinite}
+  .b2{width:70vw; height:70vw; left:-24vw; top:22vh;
+      background:radial-gradient(circle, rgba(239,217,203,.75), rgba(239,217,203,0) 66%);
+      animation:drift2 34s ease-in-out infinite}
+  .b3{width:74vw; height:74vw; left:6vw; bottom:-26vw;
+      background:radial-gradient(circle, rgba(228,237,230,.8), rgba(228,237,230,0) 66%);
+      animation:drift3 41s ease-in-out infinite}
+  @keyframes drift1{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-6vw,4vh,0)}}
+  @keyframes drift2{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(5vw,-5vh,0)}}
+  @keyframes drift3{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-4vw,-4vh,0)}}
+  @media (prefers-reduced-motion: reduce){ .bg i{animation:none} }
+
+  /* ---------- shell ---------- */
+  .app{position:relative; z-index:1; flex:1; display:flex; flex-direction:column; min-height:0}
+  .top{display:flex; align-items:center; gap:10px; padding:14px 16px 8px; flex:0 0 auto}
+  .mark{width:34px; height:34px; flex:0 0 34px; border-radius:11px; background:#FFFDF8;
+        border:1px solid #E6DAC6; display:grid; place-items:center; box-shadow:0 3px 8px rgba(23,55,44,.07)}
+  .wm{font-family:var(--serif); font-weight:700; font-size:21px; letter-spacing:-.2px;
+      white-space:nowrap; line-height:1; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis}
+  .iconbtn{width:36px; height:36px; flex:0 0 36px; border-radius:50%; border:1px solid var(--line);
+           background:#fff; color:#4A5C52; display:grid; place-items:center; box-shadow:0 2px 6px rgba(23,55,44,.06)}
+  .iconbtn:active{transform:scale(.96)}
+  .screen{flex:1; min-height:0; display:none; flex-direction:column; padding:0 16px 10px; overflow-y:auto; -webkit-overflow-scrolling:touch}
+  .screen.on{display:flex}
+  .grow{flex:1}
+  .foot{padding:10px 0 calc(10px + env(safe-area-inset-bottom)); text-align:center; font-size:11px; color:var(--faint); flex:0 0 auto}
+
+  /* ---------- type ---------- */
+  .hello{font-size:13px; color:var(--muted); margin-top:4px}
+  .head{font-family:var(--serif); font-weight:700; font-size:23px; line-height:1.45; margin:2px 0 14px}
+  .head em{font-style:normal; color:var(--accent)}
+  h4{font-size:12px; color:var(--muted); font-weight:600; margin:18px 0 8px}
+
+  /* ---------- cards & controls ---------- */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); padding:14px;
+        box-shadow:0 10px 24px rgba(23,55,44,.06)}
+  .label{font-size:11.5px; color:var(--muted); margin-bottom:6px}
+  textarea, input[type=text], input[type=password]{
+    width:100%; border:0; outline:0; background:transparent; color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.85; resize:none; padding:2px 0;
+  }
+  textarea::placeholder, input::placeholder{color:#A9B5AC}
+  textarea{min-height:96px}
+  .btn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; border:0;
+       font-family:var(--sans); font-size:15px; font-weight:700; color:#fff;
+       background:linear-gradient(180deg,var(--accent-soft),var(--accent));
+       border-radius:var(--r-md); height:50px; box-shadow:0 8px 18px rgba(178,81,31,.24);
+       transition:transform .08s ease, opacity .15s ease}
+  .btn:active{transform:scale(.99)}
+  .btn[disabled]{opacity:.55; box-shadow:none}
+  .btn.ghost{background:#fff; color:var(--ink); border:1px solid #E0D5C3; box-shadow:none; font-weight:600; font-size:13.5px; height:48px}
+  .btn.ghost svg{color:var(--accent)}
+  .btn.subtle{background:#fff; color:var(--ink); border:1px solid var(--line-soft); box-shadow:none; height:44px; font-weight:600; font-size:13px}
+  .row{display:flex; gap:9px; margin-top:9px}
+  .row > *{flex:1; min-width:0}
+  .mt{margin-top:12px}
+  .pill{display:inline-flex; align-items:center; gap:7px; font-size:11.5px; color:var(--muted);
+        background:#fff; border:1px solid var(--line); border-radius:999px; padding:5px 11px}
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--good)}
+  .note{font-size:11.5px; color:var(--faint); line-height:1.7}
+
+  /* ---------- result ---------- */
+  .res{display:none}
+  .res.on{display:block}
+  .res h5{font-family:var(--serif); font-size:15px; margin:14px 0 6px; font-weight:700}
+  .res h5:first-child{margin-top:2px}
+  .res p{margin:0; font-size:15px; line-height:1.9}
+  .res ul{margin:0; padding-inline-start:16px}
+  .res li{font-size:14.5px; line-height:1.9; margin-bottom:2px}
+  .qa{border-top:1px dashed var(--line-soft); padding-top:9px; margin-top:9px}
+  .qa .q{font-size:14.5px; font-weight:700}
+  .qa .a{font-size:14px; color:#3D4F45; margin-top:3px}
+
+  /* ---------- call ---------- */
+  .callwrap{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; min-height:0}
+  .orb{width:172px; height:172px; border-radius:50%; display:grid; place-items:center; position:relative;
+       background:radial-gradient(circle at 50% 38%, rgba(178,81,31,.16), rgba(178,81,31,.04) 60%, transparent 72%)}
+  .orb::after{content:""; position:absolute; inset:0; border-radius:50%; border:1px solid rgba(178,81,31,.18);
+              animation:pulse 3.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1); opacity:.9}50%{transform:scale(1.06); opacity:.45}}
+  .orb.live::after{animation-duration:1.8s}
+  .orb::after{pointer-events:none}
+  .orb,.orb .core{cursor:pointer}
+  .callstage{font-size:13px; line-height:1.65; text-align:center; min-height:20px; max-width:290px; color:var(--muted)}
+  .callstage.bad{color:#8A2F12; background:var(--warn-soft); border:1px solid #E7C3B5;
+    border-radius:12px; padding:8px 11px}
+  .orb .core{width:112px; height:112px; border-radius:50%; display:grid; place-items:center; color:#fff;
+             background:linear-gradient(180deg,var(--accent-soft),var(--accent));
+             box-shadow:0 16px 34px rgba(178,81,31,.30)}
+  .orb .core:active{transform:scale(.97)}
+  .callhint{font-size:13px; color:var(--muted); text-align:center; min-height:20px}
+  .mic{display:flex; align-items:center; justify-content:center; gap:8px; height:46px; border-radius:999px;
+       border:1px solid #BFD8C6; background:var(--good-soft); color:var(--good); font-size:13px; font-weight:700; padding:0 16px}
+  .mic.off{border-color:#E7C3B5; background:var(--warn-soft); color:var(--warn)}
+  .bubbles{width:100%; display:flex; flex-direction:column; gap:8px; overflow-y:auto; padding:4px 0}
+  .bub{max-width:88%; padding:10px 12px; border-radius:16px; font-size:14px; line-height:1.75}
+  .bub.u{align-self:flex-start; background:#F3E9D9; color:#2B3A32; border-bottom-right-radius:6px}
+  .bub.m{align-self:flex-end; background:#fff; border:1px solid var(--line-soft); border-bottom-left-radius:6px}
+  .chatempty{position:absolute; inset:auto 0 42% 0; display:flex; flex-direction:column;
+    align-items:center; gap:8px; text-align:center; padding:0 26px; pointer-events:none}
+  .chatempty.off{display:none}
+  .ce-mark{width:46px; height:46px; border-radius:15px; background:var(--accent); color:#fff;
+    font-family:var(--serif); font-size:26px; font-weight:700; display:flex; align-items:center;
+    justify-content:center; box-shadow:0 10px 22px rgba(178,81,31,.22)}
+  .ce-line{font-size:16px; font-weight:700; color:var(--ink); margin-top:4px}
+  .ce-sub{font-size:13px; color:var(--muted); line-height:1.7; max-width:250px}
+
+  /* ---------- settings ---------- */
+  .field{background:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:11px 12px; margin-top:8px}
+  .field input{font-family:ui-monospace, monospace; font-size:14px; direction:ltr; text-align:left}
+  .link{display:inline-flex; align-items:center; gap:6px; color:var(--accent); font-weight:700; font-size:13px; text-decoration:none}
+  .status{font-size:13px; margin-top:10px; min-height:18px}
+  .status.ok{color:var(--good)} .status.bad{color:#A33A1B}
+  .seg{display:flex; gap:6px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px; margin-top:14px}
+  .seg button{flex:1; border:0; background:transparent; font-family:var(--sans); font-size:12.5px; font-weight:700;
+              color:var(--muted); padding:8px 6px; border-radius:999px}
+  .seg button.on{background:var(--ink); color:#fff}
+</style>
+</head>
+<body>
+<div class="bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<div class="app">
+  <div class="top">
+    <div class="mark">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M17.1 7.1a6.9 6.9 0 1 0 0 9.8" stroke="#B2511F" stroke-width="3.4" stroke-linecap="round"/></svg>
+    </div>
+    <div class="wm">Creative</div>
+    <button class="iconbtn" onclick="go('settings')" aria-label="الإعدادات">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5.4" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.6" r="1.7"/></svg>
+    </button>
+  </div>
+
+  <!-- ================= HOME ================= -->
+  <div class="screen on" id="s-home">
+    <div class="hello" id="hello">مساء الخير</div>
+    <div class="head">عندك درس النهاردة؟<br>هنفهمه <em>مع بعض</em>.</div>
+
+    <div class="card">
+      <div class="label">نص الدرس</div>
+      <textarea id="lesson" placeholder="الصق هنا نص أي درس، وأنا أشرحه وأطلعلك أهم النقاط وأسئلة بإجاباتها…"></textarea>
+      <div class="mt"><button class="btn" id="explainBtn">اشرح الدرس</button></div>
+    </div>
+
+    <div class="row">
+      <button class="btn ghost" onclick="go('call')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+        مكالمة صوتية
+      </button>
+      <button class="btn ghost" onclick="go('chat')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9 9 0 0 1-3.9-.9L3 21l1.9-4.8A8.3 8.3 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>
+        محادثة بالمايك
+      </button>
+    </div>
+
+    <div class="res card mt" id="result"></div>
+
+    <div class="row mt" id="speakRow" style="display:none">
+      <button class="btn subtle" onclick="speak()">اسمع بصوت</button>
+      <button class="btn subtle" onclick="stopSpeak()">وقف الصوت</button>
+    </div>
+
+    <div class="status" id="homeStatus"></div>
+    <div class="grow"></div>
+    <div class="foot">مفتاحك محفوظ على جهازك · مفيش حساب ولا تسجيل</div>
+  </div>
+
+  <!-- ================= CALL ================= -->
+  <div class="screen" id="s-call">
+    <div class="callwrap">
+      <div class="orb" id="orb">
+        <div class="core" id="orbCore">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+        </div>
+      </div>
+      <div class="callhint" id="callHint">دوس واتكلم · زي مكالمة عادية</div>
+      <div class="callstage" id="callStatus"></div>
+      <button class="btn subtle" id="openSettingsBtn" style="display:none; width:auto; padding:0 16px; height:42px">افتح إعدادات التطبيق</button>
+      <button class="mic" id="micBtn" style="display:none">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+        <span id="micLabel">المايك شغال</span>
+      </button>
+    </div>
+    <div class="bubbles" id="callBubbles"></div>
+    <div class="row">
+      <button class="btn ghost" onclick="go('chat')">محادثة بالمايك</button>
+      <button class="btn subtle" id="stopLive" disabled>اقفل الجلسة</button>
+    </div>
+    <div class="foot">الجلسة بتقفل لوحدها بعد حوالي 10 دقايق · للسماعة أفضل</div>
+  </div>
+
+  <!-- ================= CHAT ================= -->
+  <div class="screen" id="s-chat">
+    <div class="bubbles grow" id="chatBubbles"></div>
+    <div class="chatempty" id="chatEmpty">
+      <div class="ce-mark">C</div>
+      <div class="ce-line">اسأل أي حاجة في الدرس</div>
+      <div class="ce-sub">زي «اشرحلي تاني» أو «هات مثال» — وهو هيسمعك ويرد عليك بالصوت.</div>
+    </div>
+    <div class="callhint" id="chatHint">دوس على المايك واتكلم</div>
+    <button class="btn" id="pttBtn" style="height:56px; font-size:16px">دوس واتكلم</button>
+    <div class="row">
+      <button class="btn subtle" onclick="go('call')">مكالمة</button>
+      <button class="btn subtle" onclick="newChat()">محادثة جديدة</button>
+    </div>
+    <div class="status" id="chatStatus"></div>
+    <div class="foot">مفتاحك على جهازك · مفيش حساب ولا تسجيل</div>
+  </div>
+
+  <!-- ================= SETTINGS ================= -->
+  <div class="screen" id="s-settings">
+    <div class="head" style="font-size:20px; margin-bottom:6px">الإعدادات</div>
+    <div class="note">محتاج مفتاح تشغيل عشان التطبيق يشتغل. بتجيبه من صفحة المفاتيح، وبيتحفظ على جهازك بس.</div>
+    <a class="link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="margin-top:10px">
+      افتح صفحة المفاتيح
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <div class="label" style="margin-top:16px">مفتاح التشغيل</div>
+    <div class="field"><input id="key" type="password" placeholder="الصق المفتاح هنا" autocomplete="off" spellcheck="false"></div>
+    <div class="row">
+      <button class="btn subtle" onclick="toggleKey()" id="showBtn">إظهار</button>
+      <button class="btn subtle" onclick="testKey()">اختبار المفتاح</button>
+    </div>
+
+    <div class="seg">
+      <button id="segBasic" class="on" onclick="setAdvanced(false)">بسيط</button>
+      <button id="segAdv" onclick="setAdvanced(true)">متقدم</button>
+    </div>
+    <div id="advanced" style="display:none">
+      <div class="label" style="margin-top:12px">الموديل</div>
+      <div class="field"><input id="model" type="text" placeholder="سيبها فاضية للافتراضي" style="direction:ltr; text-align:left"></div>
+      <div class="note" style="margin-top:8px">سيبها فاضية إلا لو عارف إنت بتعمل إيه.</div>
+      <button class="btn subtle" style="margin-top:10px" onclick="copyDiag()">نسخ تفاصيل تقنية</button>
+      <div class="note" id="bridgeState" style="margin-top:8px">—</div>
+    </div>
+
+    <button class="btn mt" onclick="saveKey()">حفظ</button>
+    <div class="status" id="setStatus"></div>
+    <div class="grow"></div>
+    <div class="foot">مفتاحك مش بيتبعت لأي حد غير الخدمة نفسها</div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   Creative — browser engine.
+   Same screens, same Arabic copy as the Android build. This file is what the
+   Android app's Java bridge did: lesson explanation, chat, and the Live voice
+   session, here on the browser's own APIs (getUserMedia, WebSocket, AudioContext).
+
+   The API key is typed by the person using the app and kept in this browser's
+   localStorage. It is never inside this file and never sent anywhere except
+   Google's own API.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var KEY_STORE = 'creative.apiKey';
+  var MODEL_STORE = 'creative.model';
+  var REST = 'https://generativelanguage.googleapis.com/v1beta';
+  var WS_BASE = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+  var LIVE_MODEL = 'gemini-4-live';
+  var DEFAULT_MODEL = 'gemini-flash-lite-latest';
+
+  var LESSON_PROMPT =
+    'أنت مدرّس عربي شاطر بتشرح لطالب واحد. ' +
+    'اقرأ نص الدرس التالي ثم نفّذ الآتي بأسلوب بسيط وواضح يناسب طالب جامعي، وباللغة العربية:\n' +
+    '1) اكتب شرحًا مبسطًا للدرس في فقرة أو فقرتين.\n' +
+    '2) استخرج أهم النقاط الأساسية (من 4 إلى 6 نقاط، كل نقطة في سطر قصير).\n' +
+    '3) اكتب خمسة أسئلة بالظبط، ومع كل سؤال إجابة قصيرة في سطر.\n' +
+    'أرجع الناتج بصيغة JSON فقط، بدون أي كلام قبلها أو بعدها، بهذا الشكل بالضبط:\n' +
+    '{"explanation":"نص الشرح","keyPoints":["نقطة"],"questions":[{"question":"سؤال","answer":"إجابة"}]}\n' +
+    'نص الدرس:\n';
+
+  var CHAT_SYSTEM =
+    'اتكلم مصري بسيط ودافي، زي مدرّس شاطر قاعد جنب طالب. ' +
+    'متقولش عن نفسك إنك ذكاء اصطناعي ولا موديل ولا مساعد، ومتذكرش مشروع تخرج ولا كلية ولا تكنولوجيا تعليم إلا لو هو فتح الموضوع. ' +
+    'بلاش جمل جاهزة ولا تعريف بنفسك ولا لستة اختيارات. ' +
+    'ردودك قصيرة: من سطرين لخمسة، فكرة واحدة في المرة، واسأله سؤال لما يفيد. ' +
+    'لو سأل عن درس، اشرح زي مدرّس لطالب واحد بمثال محسوس.';
+
+  var LIVE_SYSTEM =
+    'اتكلم مصري بسيط ودافي، زي مدرّس شاطر قاعد جنب طالب عنده عشر دقايق. ' +
+    'متقولش عن نفسك إنك ذكاء اصطناعي ولا موديل ولا مساعد، ومتذكرش مشروع تخرج ولا كلية ولا تكنولوجيا تعليم إلا لو هو فتح الموضوع. ' +
+    'بلاش جمل جاهزة زي «إزاي أقدر أساعدك» ولا تعريف بنفسك ولا عرض اختيارات كتير. ' +
+    'خلي كلامك قصير: فكرة واحدة في المرة، جملتين أو ثلاثة، لأن ده كلام صوتي. ' +
+    'اسأله سؤال ورا الشرح لما يفيد. ' +
+    'لو سأل عن درس، اشرح زي مدرّس لطالب واحد، بمثال واحد محسوس من حياته.';
+
+  function onNative(kind, payload) {
+    if (typeof window.onNative === 'function') window.onNative(kind, payload);
+  }
+
+  function getKey() {
+    try { return (localStorage.getItem(KEY_STORE) || '').trim(); } catch (e) { return ''; }
+  }
+  function setKey(k) {
+    try {
+      if (k) localStorage.setItem(KEY_STORE, k);
+      else localStorage.removeItem(KEY_STORE);
+    } catch (e) { /* private mode */ }
+  }
+  function getModel() {
+    try { return (localStorage.getItem(MODEL_STORE) || '').trim() || DEFAULT_MODEL; } catch (e) { return DEFAULT_MODEL; }
+  }
+  function setModel(m) {
+    try {
+      if (m) localStorage.setItem(MODEL_STORE, m);
+      else localStorage.removeItem(MODEL_STORE);
+    } catch (e) { /* ignore */ }
+  }
+
+  function arabicError(status, body) {
+    if (status === 0) return 'مفيش نت أو الاتصال ضعيف. جرب تاني.';
+    if (status === 400) return 'المفتاح مش مقبول. راجع المفتاح في الإعدادات.';
+    if (status === 401 || status === 403) return 'المفتاح مش مسموح له بالخدمة. اتأكد إنه من نفس المشروع.';
+    if (status === 404) return 'مفيش موديل متاح للمفتاح ده.';
+    if (status === 429) return 'الحد المسموح خلص دلوقتي. استنى دقيقة وجرب تاني.';
+    if (status >= 500) return 'الخدمة مشغولة دلوقتي. جرب تاني بعد لحظات.';
+    if (body && body.error && body.error.message) return 'حصلت مشكلة. جرب تاني.';
+    return 'حصلت مشكلة (' + status + '). جرب تاني.';
+  }
+
+  function api(path, opts) {
+    var key = getKey();
+    if (!key) return Promise.reject({ status: 401, message: 'محتاج مفتاح التشغيل الأول. افتح الإعدادات والصقه.' });
+    var o = opts || {};
+    o.headers = Object.assign({ 'Content-Type': 'application/json', 'x-goog-api-key': key }, o.headers || {});
+    return fetch(REST + path, o).then(function (r) {
+      return r.text().then(function (t) {
+        var body = null;
+        try { body = JSON.parse(t); } catch (e) { body = null; }
+        if (!r.ok) throw { status: r.status, body: body };
+        return body;
+      });
+    }).catch(function (e) {
+      if (e && e.status) throw e;
+      throw { status: 0, body: null };
+    });
+  }
+
+  function parseJsonLoose(text) {
+    var t = String(text || '').trim();
+    var fence = t.match(/```(?:json)?\s*([\s\S]*?)```/);
+    if (fence) t = fence[1].trim();
+    var start = t.indexOf('{');
+    var end = t.lastIndexOf('}');
+    if (start >= 0 && end > start) t = t.slice(start, end + 1);
+    return JSON.parse(t);
+  }
+
+  /* ------------------------------------------------------------------ lesson */
+  function explain(text) {
+    var body = {
+      contents: [{ role: 'user', parts: [{ text: LESSON_PROMPT + text }] }],
+      generationConfig: { temperature: 0.4, maxOutputTokens: 4096, responseMimeType: 'application/json' }
+    };
+    api('/models/' + encodeURIComponent(getModel()) + ':generateContent', {
+      method: 'POST', body: JSON.stringify(body)
+    }).then(function (r) {
+      var parts = (((r.candidates || [])[0] || {}).content || {}).parts || [];
+      var raw = parts.map(function (p) { return p.text || ''; }).join('');
+      var data = parseJsonLoose(raw);
+      var out = {
+        ok: true,
+        explanation: data.explanation || '',
+        keyPoints: data.keyPoints || [],
+        questions: (data.questions || []).map(function (q) {
+          return { q: q.question || q.q || '', a: q.answer || q.a || '' };
+        })
+      };
+      onNative('explain', out);
+    }).catch(function (e) {
+      onNative('explain', { ok: false, error: e && e.message ? e.message : arabicError(e.status || 0, e.body) });
+    });
+  }
+
+  /* -------------------------------------------------------------------- chat */
+  var history = [];
+  function chat(question) {
+    var turns = history.concat([{ role: 'user', text: question }]).slice(-24);
+    var body = {
+      contents: turns.map(function (t) {
+        return { role: t.role === 'model' ? 'model' : 'user', parts: [{ text: t.text }] };
+      }),
+      systemInstruction: { parts: [{ text: CHAT_SYSTEM }] },
+      generationConfig: { temperature: 0.6, maxOutputTokens: 4096 }
+    };
+    api('/models/' + encodeURIComponent(getModel()) + ':generateContent', {
+      method: 'POST', body: JSON.stringify(body)
+    }).then(function (r) {
+      var parts = (((r.candidates || [])[0] || {}).content || {}).parts || [];
+      var reply = parts.map(function (p) { return p.text || ''; }).join('').trim();
+      if (!reply) throw { status: 0, message: 'الرد مش كامل. جرب تاني.' };
+      history.push({ role: 'user', text: question });
+      history.push({ role: 'model', text: reply });
+      onNative('chatReply', { text: reply });
+    }).catch(function (e) {
+      onNative('chatError', { error: e && e.message ? e.message : arabicError(e.status || 0, e.body) });
+    });
+  }
+
+  /* ------------------------------------------------------------------- speak */
+  var voices = [];
+  function loadVoices() {
+    try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; }
+  }
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+  function arabicVoice() {
+    for (var i = 0; i < voices.length; i++) {
+      var v = voices[i];
+      if (/^ar(\b|-)/i.test(v.lang || '')) return v;
+    }
+    return null;
+  }
+  function speak(text) {
+    if (!('speechSynthesis' in window)) {
+      onNative('explain', { ok: false, error: 'المتصفح ده مش فيه صوت عربي.' });
+      return;
+    }
+    var v = arabicVoice();
+    if (!v) {
+      onNative('diag', { text: 'صوت عربي مش متاح في المتصفح ده' });
+    }
+    var u = new SpeechSynthesisUtterance(String(text || ''));
+    u.lang = v ? v.lang : 'ar-EG';
+    if (v) u.voice = v;
+    u.rate = 0.98;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }
+  function stopSpeak() {
+    try { window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+  }
+
+  /* -------------------------------------------------------------- live voice */
+  var live = {
+    ws: null,
+    ac: null,            // output context, created on the tap (iOS unlock)
+    cap: null,           // capture context
+    stream: null,
+    proc: null,
+    src: null,
+    muted: false,
+    running: false,
+    playing: false,      // half duplex: mic is gated while this is true
+    nextTime: 0,
+    nodes: [],
+    sink: null,
+    sendBuf: [],
+    sendBytes: 0,
+    framesSent: 0,
+    lastFrameAt: 0,
+    lastAudioAt: 0,
+    latency: -1
+  };
+
+  function b64FromBytes(bytes) {
+    var s = '';
+    var CH = 0x8000;
+    for (var i = 0; i < bytes.length; i += CH) {
+      s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    }
+    return btoa(s);
+  }
+  function bytesFromB64(b64) {
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function int16ToBytes(i16) {
+    return new Uint8Array(i16.buffer, i16.byteOffset, i16.byteLength);
+  }
+
+  function downsampleTo16k(input, inRate) {
+    if (inRate === 16000) return input;
+    var ratio = inRate / 16000;
+    var outLen = Math.floor(input.length / ratio);
+    var out = new Float32Array(outLen);
+    for (var i = 0; i < outLen; i++) {
+      var pos = i * ratio;
+      var i0 = Math.floor(pos);
+      var i1 = Math.min(i0 + 1, input.length - 1);
+      var frac = pos - i0;
+      out[i] = input[i0] + (input[i1] - input[i0]) * frac;
+    }
+    return out;
+  }
+
+  function floatToInt16(f) {
+    var out = new Int16Array(f.length);
+    for (var i = 0; i < f.length; i++) {
+      var s = Math.max(-1, Math.min(1, f[i]));
+      out[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+    }
+    return out;
+  }
+
+  function sendAudioBytes(bytes) {
+    if (!live.ws || live.ws.readyState !== 1) return;
+    live.ws.send(JSON.stringify({
+      realtimeInput: { audio: { mimeType: 'audio/pcm;rate=16000', data: b64FromBytes(bytes) } }
+    }));
+    live.framesSent++;
+  }
+
+  function setupMessage() {
+    return {
+      setup: {
+        model: 'models/' + LIVE_MODEL,
+        generationConfig: {
+          responseModalities: ['AUDIO'],
+          speechConfig: {
+            languageCode: 'ar',
+            voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } }
+          },
+          temperature: 0.7
+        },
+        systemInstruction: { parts: [{ text: LIVE_SYSTEM }] },
+        inputAudioTranscription: {},
+        outputAudioTranscription: {},
+        sessionResumption: {},
+        realtimeInputConfig: {
+          automaticActivityDetection: {
+            disabled: false,
+            startOfSpeechSensitivity: 'START_SENSITIVITY_HIGH',
+            endOfSpeechSensitivity: 'END_SENSITIVITY_HIGH',
+            prefixPaddingMs: 100,
+            silenceDurationMs: 400
+          }
+        }
+      }
+    };
+  }
+
+  function playPcm24k(b64) {
+    if (!live.ac) return;
+    var bytes = bytesFromB64(b64);
+    if (!bytes.length) return;
+    var i16 = new Int16Array(bytes.buffer, 0, Math.floor(bytes.length / 2));
+    var f = new Float32Array(i16.length);
+    for (var i = 0; i < i16.length; i++) f[i] = i16[i] / 32768;
+    var buf = live.ac.createBuffer(1, f.length, 24000);
+    buf.copyToChannel(f, 0);
+    var node = live.ac.createBufferSource();
+    node.buffer = buf;
+    node.connect(live.ac.destination);
+    var now = live.ac.currentTime;
+    if (!live.playing) {
+      // Pre-buffer a little, exactly like the phone build, so bursts never chop a word.
+      live.nextTime = now + 0.12;
+      live.playing = true;
+    }
+    var at = Math.max(live.nextTime, now + 0.02);
+    node.start(at);
+    live.nextTime = at + buf.duration;
+    live.nodes.push(node);
+    node.onended = function () {
+      var idx = live.nodes.indexOf(node);
+      if (idx >= 0) live.nodes.splice(idx, 1);
+    };
+    live.lastAudioAt = now;
+  }
+
+  function stopPlayback() {
+    for (var i = 0; i < live.nodes.length; i++) {
+      try { live.nodes[i].stop(); } catch (e) { /* already stopped */ }
+    }
+    live.nodes = [];
+    live.nextTime = 0;
+    live.playing = false;
+  }
+
+  function gateTick() {
+    if (!live.running) return;
+    if (live.playing && live.ac && live.nextTime <= live.ac.currentTime + 0.02) {
+      // Nothing left scheduled: the reply has been heard, reopen the mic.
+      live.playing = false;
+    }
+    setTimeout(gateTick, 60);
+  }
+
+  function handleLiveMessage(ev) {
+    var msg;
+    try { msg = JSON.parse(ev.data); } catch (e) { return; }
+
+    if (msg.setupComplete) {
+      onNative('liveState', { state: 'ready' });
+      return;
+    }
+    if (msg.goAway) {
+      endLive('الجلسة هتقفل بعد لحظات. دوس تاني لو عايز تكمل.', 'closed');
+      return;
+    }
+    var sc = msg.serverContent;
+    if (!sc) return;
+
+    if (sc.interrupted) {
+      stopPlayback();
+    }
+    if (sc.inputTranscription && sc.inputTranscription.text) {
+      onNative('liveText', { who: 'user', text: sc.inputTranscription.text });
+    }
+    if (sc.outputTranscription && sc.outputTranscription.text) {
+      onNative('liveText', { who: 'model', text: sc.outputTranscription.text });
+    }
+    var turn = sc.modelTurn;
+    if (turn && turn.parts) {
+      for (var i = 0; i < turn.parts.length; i++) {
+        var p = turn.parts[i] || {};
+        var inline = p.inlineData || p.inline_data;
+        if (!inline || !inline.data) continue;
+        if (live.latency < 0 && live.lastFrameAt) live.latency = Date.now() - live.lastFrameAt;
+        playPcm24k(inline.data);
+      }
+    }
+  }
+
+  function endLive(message, state) {
+    live.running = false;
+    live.playing = false;
+    stopPlayback();
+    if (live.proc) { try { live.proc.disconnect(); } catch (e) { } live.proc = null; }
+    if (live.src) { try { live.src.disconnect(); } catch (e) { } live.src = null; }
+    if (live.stream) {
+      try { live.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { }
+      live.stream = null;
+    }
+    if (live.ws) {
+      try { live.ws.close(1000, 'bye'); } catch (e) { }
+      live.ws = null;
+    }
+    if (live.ac) { try { live.ac.close(); } catch (e) { } live.ac = null; }
+    if (live.cap) { try { live.cap.close(); } catch (e) { } live.cap = null; }
+    if (message !== null && message !== undefined) {
+      onNative('liveState', { state: state || 'closed', message: message });
+    }
+  }
+
+  function liveStart() {
+    if (live.running) return;
+    if (!getKey()) {
+      onNative('liveState', { state: 'failed', message: 'محتاج مفتاح التشغيل الأول. افتح الإعدادات والصقه.' });
+      return;
+    }
+    onNative('liveState', { state: 'tapped' });
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      onNative('liveState', { state: 'failed', message: 'المتصفح ده مش بيسمح بالمايك. جرّب Safari أو Chrome.' });
+      return;
+    }
+
+    // iOS: the AudioContext and the mic request must both start inside the tap.
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      live.ac = new AC();
+      if (live.ac.state === 'suspended') live.ac.resume();
+      var silent = live.ac.createBuffer(1, 1, 22050);
+      var s = live.ac.createBufferSource();
+      s.buffer = silent;
+      s.connect(live.ac.destination);
+      s.start(0);
+    } catch (e) {
+      onNative('liveState', { state: 'failed', message: 'مش قادر أفتح الصوت في المتصفح ده.' });
+      return;
+    }
+
+    onNative('liveState', { state: 'needmic' });
+    navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 }
+    }).then(function (stream) {
+      live.stream = stream;
+      onNative('liveState', { state: 'connecting' });
+      openSocket();
+    }).catch(function (err) {
+      var denied = err && (err.name === 'NotAllowedError' || err.name === 'SecurityError');
+      onNative('liveState', {
+        state: denied ? 'denied' : 'failed',
+        message: denied
+          ? 'من غير إذن المايك مفيش مكالمة. من شريط العنوان: إعدادات الموقع ← المايك ← اسمح.'
+          : 'مش قادر أفتح المايك. اقفل أي تطبيق تاني بيستخدمه وجرب تاني.'
+      });
+      endLive(null);
+    });
+  }
+
+  function openSocket() {
+    var key = getKey();
+    var ws;
+    try {
+      ws = new WebSocket(WS_BASE + '?key=' + encodeURIComponent(key));
+    } catch (e) {
+      onNative('liveState', { state: 'failed', message: 'مش قادر أفتح اتصال الصوت.' });
+      endLive(null);
+      return;
+    }
+    live.ws = ws;
+    ws.onopen = function () { ws.send(JSON.stringify(setupMessage())); };
+    ws.onmessage = handleLiveMessage;
+    ws.onerror = function () { /* onclose carries the reason */ };
+    ws.onclose = function (e) {
+      if (!live.running) return;
+      var msg = e.code === 1000
+        ? 'الجلسة قفلت. دوس تاني لو عايز تكمل.'
+        : 'الاتصال قفل (' + e.code + '). اتأكد من النت وجرب تاني.';
+      endLive(msg, 'closed');
+    };
+    startCapture();
+  }
+
+  function startCapture() {
+    try {
+      live.cap = live.ac;
+      live.src = live.ac.createMediaStreamSource(live.stream);
+      live.proc = live.ac.createScriptProcessor(4096, 1, 1);
+      live.proc.onaudioprocess = function (ev) {
+        if (!live.running && live.ws) live.running = true;
+        var input = ev.inputBuffer.getChannelData(0);
+        var pcm = floatToInt16(downsampleTo16k(input, live.ac.sampleRate));
+        var bytes;
+        if (live.muted || live.playing) {
+          // Keep the stream alive with digital silence so the server still commits
+          // his turn, and so the phone's own speaker is never heard as him talking.
+          bytes = new Uint8Array(pcm.length * 2);
+        } else {
+          bytes = int16ToBytes(pcm);
+          live.lastFrameAt = Date.now();
+        }
+        sendAudioBytes(bytes);
+      };
+      // The processor has to reach the destination to keep running, but through a
+      // muted gain: otherwise the mic would be played back out loud (feedback on a phone).
+      live.sink = live.ac.createGain();
+      live.sink.gain.value = 0;
+      live.src.connect(live.proc);
+      live.proc.connect(live.sink);
+      live.sink.connect(live.ac.destination);
+      live.running = true;
+      gateTick();
+    } catch (e) {
+      onNative('liveState', { state: 'failed', message: 'مش قادر أقرأ من المايك في المتصفح ده.' });
+      endLive(null);
+    }
+  }
+
+  function liveMute(muted) {
+    live.muted = !!muted;
+    if (live.muted && live.ws && live.ws.readyState === 1) {
+      try { live.ws.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } })); } catch (e) { }
+    }
+    if (!live.muted) {
+      stopPlayback();
+    }
+  }
+
+  /* ---------------------------------------------------- push to talk (chat) */
+  var recog = null;
+  function speechAvailable() {
+    return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  }
+  function pttStart() {
+    if (!getKey()) {
+      onNative('chatError', { error: 'محتاج مفتاح التشغيل الأول. افتح الإعدادات والصقه.' });
+      return;
+    }
+    if (!speechAvailable()) {
+      onNative('chatError', { error: 'المتصفح ده مش بيفهم الكلام. اكتب سؤالك في الخانة تحت.' });
+      return;
+    }
+    try {
+      var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recog = new R();
+      recog.lang = 'ar-EG';
+      recog.interimResults = false;
+      recog.maxAlternatives = 1;
+      recog.onresult = function (ev) {
+        var text = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript || '').trim();
+        if (!text) {
+          onNative('chatError', { error: 'مسمعتش حاجة. دوس تاني واتكلم.' });
+          return;
+        }
+        onNative('chatHeard', { text: text });
+        chat(text);
+      };
+      recog.onerror = function (ev) {
+        var code = ev && ev.error;
+        var msg = code === 'not-allowed' || code === 'service-not-allowed'
+          ? 'من غير إذن المايك مش هقدر أسمعك.'
+          : (code === 'no-speech' ? 'مسمعتش حاجة واضحة. دوس تاني واتكلم أقرب للمايك.'
+            : 'حصلت مشكلة في السمع. جرب تاني.');
+        onNative('chatError', { error: msg });
+      };
+      recog.start();
+    } catch (e) {
+      onNative('chatError', { error: 'مش قادر أفتح المايك. جرب تاني.' });
+    }
+  }
+
+  /* ------------------------------------------------------------------ bridge */
+  window.WebBridge = {
+    state: function () {
+      return JSON.stringify({
+        key: getKey(),
+        model: getModel(),
+        hasKey: !!getKey(),
+        version: 'web 1.0'
+      });
+    },
+    saveKey: function (k, m) {
+      setKey(k);
+      setModel(m);
+    },
+    testKey: function () {
+      api('/models?pageSize=1', { method: 'GET' }).then(function () {
+        onNative('test', { ok: true });
+      }).catch(function (e) {
+        onNative('test', { ok: false, error: e && e.message ? e.message : arabicError(e.status || 0, e.body) });
+      });
+    },
+    explain: explain,
+    speak: speak,
+    stopSpeak: stopSpeak,
+    liveStart: liveStart,
+    liveStop: function () { endLive(null); onNative('liveState', { state: 'idle' }); },
+    liveMute: liveMute,
+    pttStart: pttStart,
+    newChat: function () { history = []; },
+    diag: function () {
+      onNative('diag', {
+        text: 'نسخة الويب · المفتاح ' + (getKey() ? 'محفوظ' : 'مش محفوظ') +
+          ' · فريمات ' + live.framesSent +
+          ' · آخر رد ' + live.latency + 'ms' +
+          ' · صوت عربي ' + (arabicVoice() ? 'متاح' : 'مش متاح')
+      });
+    },
+    openAppSettings: function () {
+      onNative('liveState', {
+        state: 'denied',
+        message: 'الإذن من إعدادات الموقع: دوس على أيقونة القفل جنب العنوان ← المايك ← اسمح، وبعدها جرب تاني.'
+      });
+    }
+  };
+
+  // The UI calls the bridge as window.Native, the same name the Android build used.
+  window.Native = window.WebBridge;
+
+  // Safari suspends a backgrounded tab; end the session cleanly instead of hanging.
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && live.running) {
+      endLive('الجلسة اتقفلت لأنك خرجت من الصفحة. دوس تاني لو عايز تكمل.', 'closed');
+    }
+  });
+  window.addEventListener('pagehide', function () {
+    if (live.running) endLive(null);
+  });
+})();
+
+</script>
+<script>
+/* ------------------------------------------------------------------ bridge */
+var N = window.Native;   // the browser engine sets window.Native (see the script above)
+
+/* Every call into the app goes through here. If the bridge is missing, the method
+   name does not exist, or the call throws, the screen says so in one Arabic line
+   instead of doing nothing. */
+var curScreen = 'home';
+var STATUS_FOR = {home:'homeStatus', call:'callStatus', chat:'chatStatus', settings:'setStatus'};
+
+function fail(msg){
+  var id = STATUS_FOR[curScreen] || 'homeStatus';
+  if (id === 'callStatus') stageCall(msg, true); else setStatus(id, msg, false);
+  var st = document.getElementById('bridgeState');
+  if (st) st.textContent = msg;
+}
+
+function callNative(name, args){
+  try {
+    if (!window.Native) { fail('الوصلة بين الشاشة والتطبيق مش شغالة. اقفل التطبيق وافتحه تاني.'); return false; }
+    if (typeof window.Native[name] !== 'function') { fail('النسخة اللي عندك ناقصة جزء. نزّل التحديث من نفس اللينك.'); return false; }
+    window.Native[name].apply(window.Native, args || []);
+    return true;
+  } catch (e) {
+    fail('حصلت مشكلة في الوصلة. اقفل التطبيق وافتحه تاني.');
+    return false;
+  }
+}
+
+function stageCall(text, bad){
+  var el = document.getElementById('callStatus');
+  if (!el) return;
+  el.textContent = text || '';
+  el.className = 'callstage' + (text ? (bad ? ' bad' : '') : '');
+}
+
+function onNative(kind, payload){
+  if (kind === 'explain') renderResult(payload);
+  else if (kind === 'test') setStatus('setStatus', payload.ok ? 'المفتاح شغال ✓' : (payload.error || 'المفتاح مش راضي يشتغل'), payload.ok);
+  else if (kind === 'liveState') renderLive(payload);
+  else if (kind === 'liveText') addBubble('callBubbles', payload.who, payload.text);
+  else if (kind === 'chatReply') { addBubble('chatBubbles','m', payload.text); setStatus('chatStatus',''); pttBusy(false); }
+  else if (kind === 'chatError') { setStatus('chatStatus', payload.error, false); pttBusy(false); }
+  else if (kind === 'chatHeard') { addBubble('chatBubbles','u', payload.text); }
+  else if (kind === 'diag') { copyText(payload.text); }
+}
+window.onNative = onNative;
+
+/* ------------------------------------------------------------------ nav */
+function go(where){
+  curScreen = where;
+  ['home','call','chat','settings'].forEach(function(k){
+    document.getElementById('s-'+k).classList.toggle('on', k === where);
+  });
+  if (where === 'settings') loadState();
+  if (where !== 'call' && liveActive) liveStop();
+}
+function initFromHash(){
+  var h = (location.hash || '').replace('#','');
+  if (['call','chat','settings'].indexOf(h) >= 0) go(h);
+}
+
+/* ------------------------------------------------------------------ home */
+function explain(){
+  var text = document.getElementById('lesson').value.trim();
+  if (!text) { setStatus('homeStatus','اكتب أو الصق نص الدرس الأول', false); return; }
+  var b = document.getElementById('explainBtn');
+  b.disabled = true; b.textContent = 'بيفهم الدرس…';
+  setStatus('homeStatus','');
+  if (!callNative('explain', [text])) {
+    b.disabled = false; b.textContent = 'اشرح الدرس';
+  }
+}
+function renderResult(r){
+  var b = document.getElementById('explainBtn');
+  b.disabled = false; b.textContent = 'اشرح الدرس';
+  if (!r.ok){ setStatus('homeStatus', r.error || 'حصلت مشكلة، جرب تاني', false); return; }
+  var html = '';
+  if (r.explanation) html += '<h5>الشرح</h5><p>' + esc(r.explanation) + '</p>';
+  if (r.keyPoints && r.keyPoints.length){
+    html += '<h5>أهم النقاط</h5><ul>' + r.keyPoints.map(function(p){return '<li>'+esc(p)+'</li>';}).join('') + '</ul>';
+  }
+  if (r.questions && r.questions.length){
+    html += '<h5>أسئلة وإجابات</h5>';
+    r.questions.forEach(function(q,i){
+      html += '<div class="qa"><div class="q">' + (i+1) + ') ' + esc(q.q) + '</div><div class="a">' + esc(q.a) + '</div></div>';
+    });
+  }
+  var el = document.getElementById('result');
+  el.innerHTML = html; el.classList.add('on');
+  document.getElementById('speakRow').style.display = 'flex';
+  window.__lastLesson = r;
+  setStatus('homeStatus','');
+}
+function speak(){
+  var r = window.__lastLesson; if (!r) return;
+  var t = [r.explanation].concat(r.keyPoints || []).join('. ');
+  callNative('speak', [t]);
+}
+function stopSpeak(){ callNative('stopSpeak', []); }
+
+/* ------------------------------------------------------------------ call */
+var liveActive = false, liveReady = false, muted = false, liveWatch = null;
+
+function liveTap(){
+  if (liveActive) { liveStop(); return; }
+  liveActive = true;
+  liveReady = false;
+  document.getElementById('orb').classList.add('live');
+  document.getElementById('stopLive').disabled = false;
+  document.getElementById('openSettingsBtn').style.display = 'none';
+  stageCall('بفتح الجلسة…');
+  var sent = callNative('liveStart', []);
+  if (!sent) { liveActive = false; document.getElementById('orb').classList.remove('live');
+               document.getElementById('stopLive').disabled = true; return; }
+  // If the app never answers, say so instead of leaving the screen dead.
+  if (liveWatch) clearTimeout(liveWatch);
+  liveWatch = setTimeout(function(){
+    if (liveActive && !liveReady) stageCall('الجلسة واقفة. جرّب «محادثة بالمايك» أو اقفل وافتح التطبيق.', true);
+  }, 14000);
+}
+
+function liveStop(){
+  liveActive = false;
+  liveReady = false;
+  if (liveWatch) { clearTimeout(liveWatch); liveWatch = null; }
+  document.getElementById('orb').classList.remove('live');
+  document.getElementById('stopLive').disabled = true;
+  document.getElementById('micBtn').style.display = 'none';
+  document.getElementById('openSettingsBtn').style.display = 'none';
+  callNative('liveStop', []);
+  stageCall('');
+}
+
+function renderLive(p){
+  var hint = document.getElementById('callHint');
+  var mic = document.getElementById('micBtn');
+  var openBtn = document.getElementById('openSettingsBtn');
+  if (p.state === 'tapped'){
+    stageCall('وصل الطلب للتطبيق…');
+  } else if (p.state === 'needmic'){
+    stageCall('محتاج إذن المايك عشان أسمعك');
+  } else if (p.state === 'denied'){
+    stageCall(p.message || 'المايك مرفوض. تقدر تسمح بيه من إعدادات التطبيق.', true);
+    openBtn.style.display = 'inline-flex';
+  } else if (p.state === 'connecting'){
+    stageCall('بفتح الاتصال…');
+  } else if (p.state === 'ready'){
+    liveReady = true;
+    if (liveWatch) { clearTimeout(liveWatch); liveWatch = null; }
+    hint.textContent = 'اتكلم دلوقتي، وهو بيسمعك';
+    mic.style.display = 'flex';
+    stageCall('');
+  } else if (p.state === 'idle'){
+    hint.textContent = 'دوس واتكلم · زي مكالمة عادية';
+    liveActive = false; liveReady = false;
+    stageCall('');
+  } else if (p.state === 'failed' || p.state === 'closed'){
+    hint.textContent = 'دوس واتكلم · زي مكالمة عادية';
+    liveActive = false; liveReady = false;
+    if (liveWatch) { clearTimeout(liveWatch); liveWatch = null; }
+    document.getElementById('orb').classList.remove('live');
+    document.getElementById('stopLive').disabled = true;
+    mic.style.display = 'none';
+    stageCall(p.message || '', !!p.message);
+  }
+}
+
+function toggleMic(){
+  muted = !muted;
+  var b = document.getElementById('micBtn');
+  b.classList.toggle('off', muted);
+  document.getElementById('micLabel').textContent = muted ? 'المايك مقفول — دوس عشان تتكلم' : 'المايك شغال';
+  callNative('liveMute', [muted]);
+}
+
+function openAppSettings(){ callNative('openAppSettings', []); }
+
+/* ------------------------------------------------------------------ chat */
+var chatBusy = false;
+function ptt(){
+  if (chatBusy) return;
+  pttBusy(true); setStatus('chatStatus','بسمعك…');
+  if (!callNative('pttStart', [])) { pttBusy(false); setStatus('chatStatus',''); }
+}
+function pttBusy(v){
+  chatBusy = v;
+  var b = document.getElementById('pttBtn');
+  b.disabled = v; b.textContent = v ? 'لحظة…' : 'دوس واتكلم';
+}
+function newChat(){
+  document.getElementById('chatBubbles').innerHTML = '';
+  var e = document.getElementById('chatEmpty');
+  if (e) e.classList.remove('off');
+  setStatus('chatStatus','');
+  callNative('newChat', []);
+}
+
+/* ------------------------------------------------------------------ settings */
+var advanced = false;
+function loadState(){
+  var s = {};
+  try { s = JSON.parse(window.Native.state()); } catch(e){}
+  document.getElementById('key').value = s.key || '';
+  document.getElementById('model').value = s.model || '';
+  if (s.hasKey) setStatus('setStatus','المفتاح محفوظ على الجهاز', true);
+  var bs = document.getElementById('bridgeState');
+  if (bs) bs.textContent = window.Native
+    ? ('الوصلة شغالة · الإصدار ' + (s.version || '—') + ' · المفتاح ' + (s.hasKey ? 'محفوظ' : 'مش محفوظ'))
+    : 'الوصلة مش شغالة';
+}
+function saveKey(){
+  var k = document.getElementById('key').value.trim();
+  var m = document.getElementById('model').value.trim();
+  if (!callNative('saveKey', [k, m])) return;
+  setStatus('setStatus', k ? 'اتحفظ ✓' : 'اتحفظ بدون مفتاح', !!k);
+}
+function testKey(){
+  var k = document.getElementById('key').value.trim();
+  if (!k){ setStatus('setStatus','اكتب المفتاح الأول', false); return; }
+  if (!callNative('saveKey', [k, document.getElementById('model').value.trim()])) return;
+  setStatus('setStatus','بختبر المفتاح…', true);
+  callNative('testKey', []);
+}
+function toggleKey(){
+  var f = document.getElementById('key'), b = document.getElementById('showBtn');
+  var hidden = f.type === 'password';
+  f.type = hidden ? 'text' : 'password';
+  b.textContent = hidden ? 'إخفاء' : 'إظهار';
+}
+function setAdvanced(v){
+  advanced = v;
+  document.getElementById('advanced').style.display = v ? 'block' : 'none';
+  document.getElementById('segBasic').classList.toggle('on', !v);
+  document.getElementById('segAdv').classList.toggle('on', v);
+}
+function copyDiag(){ callNative('diag', []); }
+function copyText(t){
+  if (navigator.clipboard) navigator.clipboard.writeText(t);
+  setStatus('setStatus','اتنسخ', true);
+}
+
+/* ------------------------------------------------------------------ utils */
+function addBubble(id, who, text){
+  var box = document.getElementById(id);
+  var d = document.createElement('div');
+  d.className = 'bub ' + (who === 'user' ? 'u' : 'm');
+  d.textContent = text;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  if (id === 'chatBubbles') {
+    var e = document.getElementById('chatEmpty');
+    if (e) e.classList.add('off');
+  }
+}
+function setStatus(id, text, good){
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text || '';
+  el.className = 'status' + (text ? (good === false ? ' bad' : ' ok') : '');
+}
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+  });
+}
+/* The call controls get real listeners: a tap on the orb, on its ring, on the
+   mute pill or on stop must reach native even if an inline handler is lost. */
+(function(){
+  function on(id, fn){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', function(ev){ ev.preventDefault(); fn(); }, false);
+  }
+  on('orb', liveTap);   // one handler: a tap on the core bubbles up to the ring
+  on('stopLive', liveStop);
+  on('micBtn', toggleMic);
+  on('openSettingsBtn', openAppSettings);
+  on('explainBtn', explain);
+  on('pttBtn', ptt);
+})();
+
+initFromHash();
+loadState();
+
+</script>
+</body>
+</html>
